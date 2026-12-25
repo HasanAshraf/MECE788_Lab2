@@ -1,0 +1,14 @@
+# Lab 6: pick parts presented by the PLC and place them in the outfeed bin.
+# Goal
+uint32 parts 1                    # how many parts to handle
+---
+# Result
+bool success
+uint32 parts_placed
+uint32 recoveries                 # how many failures were recovered from
+string message
+---
+# Feedback
+uint32 part                       # 1-based part being handled
+string state                      # e.g. WAIT_PART, DETECT, APPROACH, PICK, PLACE
+string detail

@@ -1,0 +1,15 @@
+# Run the cell's robot program: a list of named joint poses, visited in order.
+# Goal
+uint32 cycles 1                   # how many times to run the whole program
+float64 velocity_scaling 0.3      # 0 < s <= 1, fraction of the joint speed limits
+---
+# Result
+bool success
+uint32 cycles_completed
+string message
+---
+# Feedback
+uint32 cycle                      # 1-based
+uint32 step                       # 1-based index of the pose being approached
+uint32 total_steps
+string pose_name

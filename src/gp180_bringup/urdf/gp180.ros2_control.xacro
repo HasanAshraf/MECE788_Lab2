@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control description of the GP180's six joints.
+
+  The <hardware> plugin decides what "the robot" is:
+    mock_components/GenericSystem  - perfect simulated motors (this course)
+    a real driver plugin           - the physical robot (not used here)
+  Nothing above ros2_control (controllers, MoveIt, your nodes) changes when
+  the plugin is swapped. That is the point of ros2_control.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- One joint: commanded by position, reports position and velocity -->
+  <xacro:macro name="gp180_joint" params="name initial">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">${initial}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="gp180_ros2_control" params="name prefix initial_positions_file">
+    <xacro:property name="init" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <plugin>mock_components/GenericSystem</plugin>
+        <!-- position command is copied straight to the position state -->
+      </hardware>
+      <xacro:gp180_joint name="${prefix}joint_1_s" initial="${init['joint_1_s']}"/>
+      <xacro:gp180_joint name="${prefix}joint_2_l" initial="${init['joint_2_l']}"/>
+      <xacro:gp180_joint name="${prefix}joint_3_u" initial="${init['joint_3_u']}"/>
+      <xacro:gp180_joint name="${prefix}joint_4_r" initial="${init['joint_4_r']}"/>
+      <xacro:gp180_joint name="${prefix}joint_5_b" initial="${init['joint_5_b']}"/>
+      <xacro:gp180_joint name="${prefix}joint_6_t" initial="${init['joint_6_t']}"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,31 @@
+# Controllers loaded into the ros2_control controller_manager.
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    # Publishes /joint_states from the hardware's state interfaces
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    manipulator_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+# Follows trajectories sent to the action
+# /manipulator_controller/follow_joint_trajectory
+manipulator_controller:
+  ros__parameters:
+    joints:
+      - joint_1_s
+      - joint_2_l
+      - joint_3_u
+      - joint_4_r
+      - joint_5_b
+      - joint_6_t
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+    constraints:
+      goal_time: 0.5

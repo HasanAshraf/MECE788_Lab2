@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Semantic description of the GP180 cell for MoveIt 2.
+  The URDF says what the robot IS; the SRDF says how to PLAN with it:
+  planning groups, named poses, and which link pairs need no collision check.
+
+  If you replace the GP180 URDF with a different model or meshes, regenerate the
+  <disable_collisions> list with the MoveIt Setup Assistant
+  (ros2 launch moveit_setup_assistant setup_assistant.launch.py).
+-->
+<robot name="gp180_cell">
+
+  <!-- The arm, planned from the robot base to the tool tip -->
+  <group name="manipulator">
+    <chain base_link="base_link" tip_link="tcp"/>
+  </group>
+
+  <!-- Named poses: plan to them by name in RViz or code -->
+  <group_state name="home" group="manipulator">
+    <joint name="joint_1_s" value="0"/>
+    <joint name="joint_2_l" value="0"/>
+    <joint name="joint_3_u" value="0"/>
+    <joint name="joint_4_r" value="0"/>
+    <joint name="joint_5_b" value="-1.5708"/>
+    <joint name="joint_6_t" value="0"/>
+  </group_state>
+  <group_state name="side" group="manipulator">
+    <joint name="joint_1_s" value="1.5708"/>
+    <joint name="joint_2_l" value="0"/>
+    <joint name="joint_3_u" value="0"/>
+    <joint name="joint_4_r" value="0"/>
+    <joint name="joint_5_b" value="-1.5708"/>
+    <joint name="joint_6_t" value="0"/>
+  </group_state>
+
+  <!-- inspect: TCP 1.3 m above the centre of the table, pointing down -->
+  <group_state name="inspect" group="manipulator">
+    <joint name="joint_1_s" value="0"/>
+    <joint name="joint_2_l" value="0.2816"/>
+    <joint name="joint_3_u" value="0.1369"/>
+    <joint name="joint_4_r" value="0"/>
+    <joint name="joint_5_b" value="-1.4261"/>
+    <joint name="joint_6_t" value="0"/>
+  </group_state>
+
+  <!-- Adjacent links always touch -->
+  <disable_collisions link1="base_link" link2="link_1_s" reason="Adjacent"/>
+  <disable_collisions link1="link_1_s" link2="link_2_l" reason="Adjacent"/>
+  <disable_collisions link1="link_2_l" link2="link_3_u" reason="Adjacent"/>
+  <disable_collisions link1="link_3_u" link2="link_4_r" reason="Adjacent"/>
+  <disable_collisions link1="link_4_r" link2="link_5_b" reason="Adjacent"/>
+  <disable_collisions link1="link_5_b" link2="link_6_t" reason="Adjacent"/>
+  <disable_collisions link1="link_6_t" link2="tool_body" reason="Adjacent"/>
+  <!-- Fixed parts of the cell never move relative to each other -->
+  <disable_collisions link1="base_link" link2="table" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="camera_stand" reason="Adjacent"/>
+  <disable_collisions link1="table" link2="camera_stand" reason="Adjacent"/>
+  <!-- Pairs that cannot reach each other within the joint limits -->
+  <disable_collisions link1="link_1_s" link2="table" reason="Never"/>
+  <disable_collisions link1="link_1_s" link2="camera_stand" reason="Never"/>
+  <!-- The tool mount sits inside the wrist housing -->
+  <disable_collisions link1="link_5_b" link2="tool_body" reason="Never"/>
+
+</robot>

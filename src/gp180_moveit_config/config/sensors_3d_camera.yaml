@@ -1,0 +1,16 @@
+# Labs 5-6 (optional): loaded only with moveit.launch.py use_octomap:=true.
+# MoveIt builds an OctoMap of obstacles directly from the depth camera's cloud.
+# Start the camera simulator with render_floor:=false, or the floor fills the map
+# right up to the robot's base.
+sensors:
+  - camera_points
+
+camera_points:
+  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+  point_cloud_topic: /camera/depth/points
+  max_range: 5.0
+  point_subsample: 1
+  padding_offset: 0.05
+  padding_scale: 1.0
+  max_update_rate: 2.0
+  filtered_cloud_topic: /camera/depth/points_filtered

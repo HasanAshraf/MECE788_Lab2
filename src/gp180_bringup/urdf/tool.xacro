@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!--
+  Vacuum tool: a mounting flange, a 0.35 m tube and a suction cup.
+  Builds `<prefix>tool_body` on `parent` and a `<prefix>tcp` frame at the cup.
+  The TCP's z-axis points out of the tool, like tool0's.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="vacuum_tool" params="prefix parent length:=0.35">
+
+    <link name="${prefix}tool_body">
+      <!-- mounting flange -->
+      <visual>
+        <origin xyz="0 0 0.015" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.12" length="0.03"/></geometry>
+        <material name="tool_grey"><color rgba="0.55 0.57 0.6 1"/></material>
+      </visual>
+      <!-- tube -->
+      <visual>
+        <origin xyz="0 0 ${0.03 + (length - 0.06) / 2}" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.04" length="${length - 0.06}"/></geometry>
+        <material name="tool_orange"><color rgba="0.95 0.5 0.1 1"/></material>
+      </visual>
+      <!-- suction cup -->
+      <visual>
+        <origin xyz="0 0 ${length - 0.015}" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.07" length="0.03"/></geometry>
+        <material name="cup_black"><color rgba="0.08 0.08 0.08 1"/></material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${length / 2}" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.12" length="${length}"/></geometry>
+      </collision>
+    </link>
+
+    <joint name="${prefix}tool_mount" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}tool_body"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Tool Centre Point: the face of the suction cup -->
+    <link name="${prefix}tcp"/>
+    <joint name="${prefix}tcp_joint" type="fixed">
+      <parent link="${prefix}tool_body"/>
+      <child link="${prefix}tcp"/>
+      <origin xyz="0 0 ${length}" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+</robot>

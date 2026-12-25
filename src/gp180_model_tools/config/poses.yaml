@@ -1,0 +1,15 @@
+# Lab 2: configurations for pose_player. Angles in DEGREES, 6 per pose.
+pose_player:
+  ros__parameters:
+    move_time: 3.0
+    hold_time: 2.0
+    pose_names: [home, inspect, reach_left, reach_low, wrist_flip, side]
+    pose_values: [  0.0,  0.0,   0.0,   0.0, -90.0,   0.0,
+                    0.0, 16.1,   7.8,   0.0, -81.7,   0.0,
+                   45.0, 30.0,  10.0,   0.0, -80.0,  45.0,
+                    0.0, 40.0, -20.0,   0.0, -60.0,   0.0,
+                    0.0, 10.0,   0.0, 180.0,  90.0,   0.0,
+                   90.0,  0.0,   0.0,   0.0, -90.0,   0.0]
+    # with tool:=gripper, also publish the finger joint (metres, 0 .. 0.04)
+    extra_joints: ['']
+    extra_values: [0.0]
